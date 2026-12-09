@@ -1,0 +1,40 @@
+# Run from the hello-shared project directory
+
+#Configure the toolchain PATH
+export PATH="/home/dewangshaw/Iomico_IELY_Lectures/yocto-introduction-course/aarch64--glibc--stable-2024.05-1/bin/aarch64-linux-gcc"
+
+#Select the cross-compilation toolchain
+export CROSS_COMPILE=aarch64-linux-
+
+#Check compiler
+${CROSS_COMPILE}gcc --version
+
+#Clean previous build
+make clean
+
+#Build both artifacts
+make
+
+#Verify executable architecture
+file hello
+
+#Verify shared library architecture
+file libmessage.so
+
+#Inspect executable dependencies
+aarch64-linux-readelf -d hello | grep NEEDED
+
+#Inspect undefined print_message symbol in executable
+aarch64-linux-readelf -Ws hello | grep print_message
+
+#Inspect defined print_message symbol in library
+aarch64-linux-readelf -Ws libmessage.so | grep print_message
+
+#Inspect printf symbol in library
+aarch64-linux-readelf -Ws libmessage.so | grep printf
+
+#Inspect shared library dependencies
+aarch64-linux-readelf -d libmessage.so | grep NEEDED
+
+#Inspect runtime library search path
+aarch64-linux-readelf -d hello | grep -E 'RPATH|RUNPATH'

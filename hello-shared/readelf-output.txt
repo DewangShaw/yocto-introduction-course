@@ -1,0 +1,13 @@
+===== HELLO DEPENDENCIES =====
+ 0x0000000000000001 (NEEDED)             Shared library: [libmessage.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+===== HELLO SYMBOL =====
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+    75: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+===== LIBRARY SYMBOLS =====
+     8: 00000000000005c0    12 FUNC    GLOBAL DEFAULT   11 print_message
+    63: 00000000000005c0    12 FUNC    GLOBAL DEFAULT   11 print_message
+===== LIBRARY DEPENDENCIES =====
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+===== RUNTIME SEARCH PATH =====
+ 0x000000000000000f (RPATH)              Library rpath: [$ORIGIN]
